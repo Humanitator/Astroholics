@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>Cietā Astrofizika</title>
+	<link rel="stylesheet" href="style.css">
+	<script>
+		const problemPath = "hard_physics/problems/";
+		const theoryPath = "hard_physics/theory/";
+		const apiURL = "https://api.github.com/repos/humanitator/astroholics/git/trees/main?recursive=1";
+
+		// Load in the charts from GitHub
+		async function loadCharts() {
+			const res = await fetch(apiURL);
+
+			const data = await res.json();
+
+			// Find charts in tree
+			const matches = data.tree.filter(
+				(item) =>
+					item.type === "blob" &&
+					(item.path.startsWith(problemPath) || item.path.startsWith(theoryPath))
+			);
+
+			const problems = document.getElementById("problems");
+			//const theory = document.getElementById("theory");
+
+			// Setup the elements
+			for (let i = 0; i < matches.length; i++) {
+				let filename = matches[i].path.split(/(\\|\/)/g).pop();
+				const a = document.createElement("a");
+				var linkText = document.createTextNode(filename);
+				a.appendChild(linkText);
+				a.title = filename;
+				a.href = matches[i].path;
+				if (matches[i].path.startsWith(problemPath)) {
+					problems.appendChild(a);
+				} else {
+					//theory.appendChild(a);
+				}
+			}
+
+			// Remove loading... text
+			const loadingProblems = document.getElementById("loadProblems");
+			//	const loadingTheory = document.getElementById("loadTheory");
+			loadingProblems.remove();
+			//	loadingTheory.remove();
+		}
+
+		loadCharts();
+	</script>
+</head>
+
+<body>
+
+	<nav>
+		<a href="index.html">Noderīgi resursi</a>
+		<a href="Presentations.html">Prezentācijas</a>
+		<a href="StarCharts.html">Zvaigžņu Kartes</a>
+		<a href="HardPhysics.html">Cietā Fizika</a>
+	</nav>
+
+	<article>
+		<h1>Cietā Astrofizika un Astronomija</h1>
+
+		<hr>
+
+		<h2>Uzdevumu faili</h2>
+		<div id="problems">
+			<p id="loadProblems">Loading...</p>
+		</div>
+	</article>
+</body>
+
+</html>
