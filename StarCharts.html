@@ -9,15 +9,18 @@
 	<link rel="stylesheet" href="style.css">
 
 	<script>
+		// Setup URLs
 		const northPath = "star_charts/northern/";
 		const southPath = "star_charts/southern/";
 		const apiURL = "https://api.github.com/repos/humanitator/astroholics/git/trees/main?recursive=1";
 
+		// Load in the charts from GitHub
 		async function loadCharts() {
 			const res = await fetch(apiURL);
 
 			const data = await res.json();
 
+			// Find charts in tree
 			const matches = data.tree.filter(
 				(item) =>
 					item.type === "blob" &&
@@ -27,6 +30,7 @@
 			const north = document.getElementById("north");
 			const south = document.getElementById("south");
 
+			// Setup the elements
 			for (let i = 0; i < matches.length; i++) {
 				let filename = matches[i].path.split(/(\\|\/)/g).pop();
 				const a = document.createElement("a");
@@ -40,6 +44,12 @@
 					south.appendChild(a);
 				}
 			}
+
+			// Remove loading... text
+			const loadingNorth = document.getElementById("loadNorth");
+			const loadingSouth = document.getElementById("loadSouth");
+			loadingNorth.remove();
+			loadingSouth.remove();
 		}
 
 		loadCharts();
@@ -49,15 +59,20 @@
 </head>
 
 <body>
+	<nav>
+		<a href="index.html">Noderīgi resursi</a>
+		<a href="Prezentations.html">Prezentācijas</a>
+		<a href="StarCharts.html">Zvaigžņu Kartes</a>
+	</nav>
 	<h1>Zvaigžņu kartes</h1>
 	<h2>Ziemeļu puslode</h2>
 	<div id="north">
-
+		<p id="loadNorth">Loading...</p>
 	</div>
 
 	<h2>Dienvidu puslode</h2>
 	<div id="south">
-
+		<p id="loadSouth">Loading...</p>
 	</div>
 </body>
 
