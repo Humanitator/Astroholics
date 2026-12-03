@@ -11,13 +11,13 @@ body {
 }
 
 article {
-	background-color: transparent;
 	margin: 3%;
+	background-color: transparent;
 }
 
 nav {
 	width: 100vw;
-	height: 30pt;
+	height: 40pt;
 	background-color: rgb(2, 0, 36);
 
 	display: flex;
@@ -46,4 +46,16 @@ nav a {
 nav a:hover {
 	background-color: #3a31d8;
 	transition: 500ms;
+}
+
+#title {
+	max-width: fit-content;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+#title * {
+	max-width: fit-content;
+	margin-left: auto;
+	margin-right: auto;
 }
