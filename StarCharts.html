@@ -11,33 +11,39 @@
 	<script>
 		const northPath = "star_charts/northern/";
 		const southPath = "star_charts/southern/";
+		const apiURL = "https://api.github.com/repos/humanitator/astroholics/git/trees/main?recursive=1";
 
-		const apiURL = "https://api.github.com/repos/humanitator/astroholics/git/trees/main}";
-		const res = await fetch(apiURL);
+		async function loadCharts() {
+			const res = await fetch(apiURL);
 
-		const data = await res.json();
+			const data = await res.json();
 
-		const matches = data.tree.filter(
-			(item) =>
-				item.type === "blob" &&
-				(item.path.startsWith(northPath) || item.path.startsWith(southPath))
-		);
+			const matches = data.tree.filter(
+				(item) =>
+					item.type === "blob" &&
+					(item.path.startsWith(northPath) || item.path.startsWith(southPath))
+			);
 
-		const north = document.getElementById("north");
-		const south = document.getElementById("south");
+			const north = document.getElementById("north");
+			const south = document.getElementById("south");
 
-		for (let i = 0; i < matches.length; i++) {
-			const a = document.createElement("a");
-			var linkText = document.createTextNode(file[i]);
-			a.appendChild(linkText);
-			a.title = matches[i].path;
-			a.href = matches[i].path;
-			if (file.startsWith(northPath)) {
-				north.appendChild(a);
-			} else {
-				south.appendChild(a);
+			for (let i = 0; i < matches.length; i++) {
+				let filename = matches[i].path.split(/(\\|\/)/g).pop();
+				const a = document.createElement("a");
+				var linkText = document.createTextNode(filename);
+				a.appendChild(linkText);
+				a.title = filename;
+				a.href = matches[i].path;
+				if (matches[i].path.startsWith(northPath)) {
+					north.appendChild(a);
+				} else {
+					south.appendChild(a);
+				}
 			}
 		}
+
+		loadCharts();
+
 	</script>
 
 </head>
