@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>Zvaigžņu Kartes</title>
+	<link rel="stylesheet" href="style.css">
+
+	<script>
+		const northPath = "star_charts/northern/";
+		const southPath = "star_charts/southern/";
+
+		const apiURL = "https://api.github.com/repos/humanitator/astroholics/git/trees/main}";
+		const res = await fetch(apiURL);
+
+		const data = await res.json();
+
+		const matches = data.tree.filter(
+			(item) =>
+				item.type === "blob" &&
+				(item.path.startsWith(northPath) || item.path.startsWith(southPath))
+		);
+
+		const north = document.getElementById("north");
+		const south = document.getElementById("south");
+
+		for (let i = 0; i < matches.length; i++) {
+			const a = document.createElement("a");
+			var linkText = document.createTextNode(file[i]);
+			a.appendChild(linkText);
+			a.title = matches[i].path;
+			a.href = matches[i].path;
+			if (file.startsWith(northPath)) {
+				north.appendChild(a);
+			} else {
+				south.appendChild(a);
+			}
+		}
+	</script>
+
+</head>
+
+<body>
+	<h1>Zvaigžņu kartes</h1>
+	<h2>Ziemeļu puslode</h2>
+	<div id="north">
+
+	</div>
+
+	<h2>Dienvidu puslode</h2>
+	<div id="south">
+
+	</div>
+</body>
+
+</html>
