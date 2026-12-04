@@ -31,15 +31,17 @@
 			// Setup the elements
 			for (let i = 0; i < matches.length; i++) {
 				let filename = matches[i].path.split(/(\\|\/)/g).pop();
+				const li = document.createElement("li");
 				const a = document.createElement("a");
 				var linkText = document.createTextNode(filename);
 				a.appendChild(linkText);
 				a.title = filename;
 				a.href = matches[i].path;
+				li.appendChild(a);
 				if (matches[i].path.startsWith(problemPath)) {
-					problems.appendChild(a);
+					problems.appendChild(li);
 				} else {
-					//theory.appendChild(a);
+					//theory.appendChild(li);
 				}
 			}
 
